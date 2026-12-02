@@ -37,7 +37,6 @@ export const COPY = {
   noneForChip: (label) => [`No results for “${label.toLowerCase()}”.`, 'Please select try again.'],
   noChipResults: (label) => `No ${label.toLowerCase()} found for Nextverse from last year.`,
   showAll: `Show all results for “${QUERY}” in full view`,
-  startOver: 'Clear and start over',
 }
 
 // The three journeys from Figma.

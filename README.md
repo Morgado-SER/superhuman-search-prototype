@@ -31,7 +31,6 @@ On the Neutral path, the **Outcome** dropdown decides which chip returns results
 ## Design decisions
 
 - "Open the results in Ask Doxi as context" is **left out** for now (context limits in Ask Doxi, to be confirmed with dev).
-- Both "No results found" screens include a **Clear and start over** link (not in the Figma).
 - Copy is taken verbatim from Figma, including "Please select try again." on the dead end.
 
 ## Structure

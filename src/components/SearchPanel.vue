@@ -79,8 +79,6 @@ const showTag = computed(() => state.selectedChip && ['loading', 'results'].incl
     <!-- Empty / dead end -->
     <div v-else-if="state.phase === 'empty'" class="body body--empty">
       <h2 class="empty__title">{{ COPY.noneTitle }}</h2>
-      <p v-for="line in state.emptyLines" :key="line" class="empty__line">{{ line }}</p>
-      <button class="link-btn" type="button" @click="flow.reset()">{{ COPY.startOver }}</button>
-    </div>
+      <p v-for="line in state.emptyLines" :key="line" class="empty__line">{{ line }}</p>    </div>
   </div>
 </template>
