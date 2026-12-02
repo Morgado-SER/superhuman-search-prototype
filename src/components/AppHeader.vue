@@ -14,8 +14,10 @@
     <div class="app-header__right">
       <button class="ask-doxi" type="button">
         <span class="doxi-icon">
-          <span class="doxi-icon__a"><img src="/assets/dash/doxi-a.svg" alt="" /></span>
-          <span class="doxi-icon__b"><img src="/assets/dash/doxi-b.svg" alt="" /></span>
+          <span class="doxi-icon__a">
+            <img src="/assets/dash/doxi-a.svg" alt="" />
+            <span class="doxi-icon__b"><img src="/assets/dash/doxi-b.svg" alt="" /></span>
+          </span>
         </span>
         <span class="ask-doxi__label">Ask Doxi</span>
       </button>

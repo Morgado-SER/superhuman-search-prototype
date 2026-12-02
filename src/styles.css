@@ -64,6 +64,7 @@ img { display: block; }
 .app-header__search img { width: 20px; height: 20px; }
 .app-header__right { margin-left: auto; margin-right: 24px; display: flex; align-items: center; gap: 24px; }
 .ask-doxi {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 2px;
@@ -73,6 +74,18 @@ img { display: block; }
   border-radius: 8px;
   color: #fff;
   font: 500 16px/1 var(--font);
+}
+.ask-doxi::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 50%;
+  height: 42px;
+  transform: translateY(-50%);
+  border: 1px solid #fff;
+  border-radius: 10px;
+  pointer-events: none;
 }
 .doxi-icon { position: relative; width: 32px; height: 32px; }
 .doxi-icon__a { position: absolute; inset: 20.55% 13.28%; }
