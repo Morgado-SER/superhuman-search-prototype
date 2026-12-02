@@ -3,6 +3,8 @@
 Clickable prototype of the Doxis webCube **Superhuman search** journey, built from the Figma flow
 "New superhuman search results approach" (WebCube Mockups 14.5).
 
+**Live prototype:** https://morgado-ser.github.io/superhuman-search-prototype/
+
 **Stack:** Vue 3 (`<script setup>`) + Vite. Font: Figtree.
 
 ## Run
