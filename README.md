@@ -33,12 +33,15 @@ On the Neutral path, the **Outcome** dropdown decides which chip returns results
 - "Open the results in Ask Doxi as context" is **left out** for now (context limits in Ask Doxi, to be confirmed with dev).
 - Copy is taken verbatim from Figma, including "Please select try again." on the dead end.
 
+- The home dashboard behind the overlay is built in HTML/CSS from the Figma frame (header, tabs, widgets), static with no actions. It is responsive: 3 columns above 1100px (Figma sizes at 1440), 2 columns up to 1100px, 1 column up to 720px.
+
 ## Structure
 
 ```
 src/
   composables/useSearchFlow.js   search state machine (idle / loading / clarify / results / empty)
-  components/                    SearchBar, SearchPanel, Chip, ResultRow, ProtoControls
+  components/                    AppHeader, Dashboard, Widget (static home page behind the overlay),
+                                 SearchBar, SearchPanel, Chip, ResultRow, ProtoControls
   data.js                        mock results and copy
-public/assets/                   icons and dashboard backdrop exported from Figma
+public/assets/                   icons exported from Figma
 ```

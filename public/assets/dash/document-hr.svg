@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Icon/Document">
+<g id="Rectangle 50">
+<use xlink:href="#stroke0_0_47" fill="white"/>
+<use xlink:href="#stroke0_0_47" fill="#052474" fill-opacity="0.4"/>
+</g>
+<path id="Vector 1" d="M12 10V2L5 10H12Z" fill="#070A53" fill-opacity="0.2"/>
+</g>
+<defs>
+<path id="stroke0_0_47" d="M5 10L12 2H23C25.2091 2 27 3.79086 27 6V26C27 28.2091 25.2091 30 23 30H9C6.79086 30 5 28.2091 5 26V10Z"/>
+</defs>
+</svg>

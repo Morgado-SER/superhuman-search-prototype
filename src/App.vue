@@ -1,20 +1,15 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
+import AppHeader from './components/AppHeader.vue'
+import Dashboard from './components/Dashboard.vue'
 import SearchPanel from './components/SearchPanel.vue'
 import ProtoControls from './components/ProtoControls.vue'
 import { useSearchFlow } from './composables/useSearchFlow.js'
 
-const STAGE_W = 1440
-const STAGE_H = 1024
-
 const flow = useSearchFlow()
-const scale = ref(1)
 const toast = ref('')
 let toastTimer = null
 
-function fit() {
-  scale.value = Math.min(1, window.innerWidth / STAGE_W)
-}
 function showToast(msg) {
   toast.value = msg
   clearTimeout(toastTimer)
@@ -25,25 +20,18 @@ function onKey(e) {
 }
 
 onMounted(() => {
-  fit()
-  window.addEventListener('resize', fit)
   window.addEventListener('keydown', onKey)
   flow.run() // start on the chosen path straight away
 })
-onBeforeUnmount(() => {
-  window.removeEventListener('resize', fit)
-  window.removeEventListener('keydown', onKey)
-})
+onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </script>
 
 <template>
-  <div class="viewport" :style="{ height: STAGE_H * scale + 'px' }">
-    <div class="stage" :style="{ width: STAGE_W + 'px', height: STAGE_H + 'px', transform: `scale(${scale})` }">
-      <img class="backdrop backdrop--header" src="/assets/backdrop/header.png" alt="" />
-      <img class="backdrop backdrop--dashboard" src="/assets/backdrop/dashboard.png" alt="" />
-      <div class="scrim"></div>
-      <SearchPanel :flow="flow" @toast="showToast" />
-    </div>
+  <div class="app">
+    <AppHeader />
+    <Dashboard />
+    <div class="scrim"></div>
+    <SearchPanel :flow="flow" @toast="showToast" />
   </div>
   <ProtoControls :flow="flow" />
   <div class="toast" :class="{ 'is-on': toast }" role="status" aria-live="polite">{{ toast }}</div>
