@@ -25,172 +25,14 @@ body {
 button { font: inherit; color: inherit; cursor: pointer; }
 img { display: block; }
 
-/* ---------- App shell ---------- */
-.app { min-height: 100vh; background: #eaecf1; }
-/* Dim the whole page behind the search panel (Figma overlay) */
-.scrim { position: fixed; inset: 0; background: rgba(5, 36, 116, 0.28); z-index: 20; }
-
-/* ---------- Header (64px, #052474) ---------- */
-.app-header {
-  position: relative;
-  display: flex;
-  align-items: center;
-  height: 64px;
-  background: var(--webcube-100);
-  color: #fff;
-}
-.app-header img { display: block; }
-.app-header__menu { display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; background: transparent; }
-.app-header__menu img { width: 24px; height: 24px; }
-.app-header__logo { position: relative; width: 82px; height: 35px; flex: none; }
-.app-header__logo img { width: 82px; height: 20px; }
-.app-header__logo span { position: absolute; left: 0; top: 22px; font: 500 10px/1 var(--font); }
-.app-header__search {
-  position: absolute;
-  left: 50%;
-  top: 12px;
-  bottom: 12px;
-  width: min(504px, 36vw);
-  transform: translateX(-50%);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
-  background: #6274a3;
-  backdrop-filter: blur(9px);
-  border-radius: 8px;
-  font-size: 14px;
-}
-.app-header__search img { width: 20px; height: 20px; }
-.app-header__right { margin-left: auto; margin-right: 24px; display: flex; align-items: center; gap: 24px; }
-.ask-doxi {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 3px 9px 3px 6px;
-  background: #1e3a82;
-  border: 1px solid #697cac;
-  border-radius: 8px;
-  color: #fff;
-  font: 500 16px/1 var(--font);
-}
-.ask-doxi::after {
-  content: '';
-  position: absolute;
-  left: -3px;
-  right: -3px;
-  top: 50%;
-  height: 42px;
-  transform: translateY(-50%);
-  border: 1px solid #fff;
-  border-radius: 10px;
-  pointer-events: none;
-}
-.doxi-icon { position: relative; width: 32px; height: 32px; }
-.doxi-icon__a { position: absolute; inset: 20.55% 13.28%; }
-.doxi-icon__a img, .doxi-icon__b img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.doxi-icon__b { position: absolute; inset: 16.41% 2.8% 7.42% 23.44%; }
-.app-header__help { display: grid; padding: 0; border: 0; background: transparent; }
-.app-header__help img { width: 24px; height: 24px; }
-.app-header__right { gap: 16px; }
-.app-header__right .ask-doxi { margin-right: 8px; }
-.avatar { width: 32px; height: 32px; border: 1px solid var(--gray-5); border-radius: 50%; object-fit: cover; background: #fff; }
-
-/* ---------- Dashboard ---------- */
-.dashboard { padding: 12px 32px 32px; }
-.dashboard img { display: block; }
-.tabs { display: flex; align-items: center; gap: 48px; height: 52px; overflow-x: auto; }
-.tabs__add { display: grid; place-items: center; flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 32px; background: var(--webcube-100); }
-.tabs__add img { width: 16px; height: 16px; }
-.tabs__tab { flex: none; padding: 11px 0; border: 0; background: transparent; font: 400 16px/1 var(--font); color: var(--text-muted); white-space: nowrap; }
-.tabs__tab.is-active { font-weight: 500; color: var(--webcube-100); }
-
-.widgets {
-  display: grid;
-  grid-template-columns: minmax(0, 432fr) minmax(0, 332fr) minmax(0, 580fr);
-  gap: 16px;
-  margin-top: 12px;
-  align-items: start;
-}
-.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-
-.widget { display: flex; flex-direction: column; padding-top: 8px; background: #fff; border-radius: 8px; overflow: hidden; }
-.widget__heading { display: flex; align-items: center; justify-content: space-between; height: 28px; padding: 0 8px 0 16px; }
-.widget__heading h3 { margin: 0; font: 500 18px/normal var(--font); color: var(--webcube-100); }
-.widget__expand { display: grid; place-items: center; width: 28px; height: 28px; padding: 6px; border: 0; border-radius: 20px; background: transparent; }
-.widget__expand img { width: 16px; height: 16px; }
-.widget__content { display: flex; flex-direction: column; padding: 0 4px 4px; }
-.widget__footer { display: flex; align-items: center; justify-content: flex-end; gap: 0; height: 36px; padding: 0 12px; font: 500 14px/normal var(--font); color: var(--webcube-100); }
-.widget__footer img { width: 16px; height: 16px; }
-
-.item { display: flex; align-items: center; gap: 8px; padding: 11px 13px; border-radius: 8px; }
-.item--single b { font: 500 14px/normal var(--font); }
-.item__icon { width: 32px; height: 32px; flex: none; }
-.item__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
-.item__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
-.item b { font: 500 14px/normal var(--font); color: #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.item small { font: 400 12px/normal var(--font); letter-spacing: 0.24px; color: var(--text-muted); white-space: nowrap; }
-.item__star { width: 16px; height: 16px; flex: none; }
-.item__attach { width: 12px; height: 12px; flex: none; }
-.received { font-size: 10px !important; letter-spacing: 0.2px !important; color: #666 !important; }
-
-.quick { display: flex; align-items: center; gap: 8px; padding: 4px 16px; min-height: 85px; background: #fff; border-radius: 8px; position: relative; overflow: hidden; font: 500 18px/normal var(--font); color: var(--webcube-100); }
-.quick::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: rgba(101, 159, 220, 0.6); }
-.quick span:not(.dropzone__icon):not(.dropzone__browse) { flex: 1; min-width: 0; }
-.quick__plus { width: 32px; height: 32px; flex: none; }
-.quick--tall { flex-direction: column; align-items: stretch; gap: 0; padding: 4px; min-height: 208px; }
-.quick__head { display: flex; align-items: center; gap: 8px; height: 64px; padding: 0 12px; }
-.dropzone {
-  flex: 1;
-  margin: 0 12px 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  padding: 10px;
-  border: 1px dashed #9ba7c7;
-  border-radius: 8px;
-  background: linear-gradient(rgba(5, 36, 116, 0.05), rgba(5, 36, 116, 0.05)), #fff;
-  color: var(--text-muted);
-  font: 400 12px/normal var(--font);
-  letter-spacing: 0.24px;
-}
-.dropzone p { margin: 0; }
-.dropzone em { font: 500 10px/normal var(--font); font-style: normal; color: #939393; }
-.dropzone__browse { font: 500 12px/normal var(--font); color: var(--webcube-100); padding: 4px 0; }
-.dropzone__icon { position: relative; width: 28px; height: 27px; margin-bottom: 6px; }
-.dropzone__icon i { position: absolute; width: 24px; height: 24px; border-radius: 2px; }
-.dropzone__icon i:first-child { left: 0; top: 0; border: 0.5px dashed var(--webcube-100); opacity: 0.5; background: rgba(5, 36, 116, 0.15); }
-.dropzone__icon i:last-child { left: 5px; top: 4px; border: 1px solid var(--webcube-70); }
-
-/* Tablet: 2 columns */
-@media (max-width: 1100px) {
-  .widgets { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .col--c { grid-column: 1 / -1; }
-  .app-header__search { display: none; }
-}
-/* Mobile: single column */
-@media (max-width: 720px) {
-  .dashboard { padding: 8px 16px 96px; }
-  .widgets { grid-template-columns: minmax(0, 1fr); }
-  .tabs { gap: 24px; }
-  .app-header__right { margin-right: 12px; gap: 12px; }
-  .ask-doxi__label { display: none; }
-  .item small, .item b { white-space: normal; }
-}
+/* ---------- App shell: just the modal on a neutral page ---------- */
+.app { min-height: 100vh; padding: clamp(16px, 8vh, 72px) 12px 120px; display: flex; justify-content: center; align-items: flex-start; background: #eaecf1; }
 
 /* ---------- Panel ---------- */
 .panel {
-  position: fixed;
-  top: 6px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 30;
-  width: min(672px, calc(100vw - 24px));
-  max-height: calc(100vh - 84px);
-  overflow-y: auto;
+  position: relative;
+  width: min(672px, 100%);
+  overflow: hidden;
   background: #fff;
   border: 1px solid var(--chip-bg);
   border-radius: 16px;
@@ -249,7 +91,7 @@ img { display: block; }
 .superhuman-btn__x img { width: 24px; height: 24px; }
 
 /* ---------- Chips ---------- */
-.tag-row { padding: 6px 12px 12px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 12px 12px; }
 .chip {
   display: inline-flex;
   align-items: center;

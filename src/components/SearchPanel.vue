@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import SearchBar from './SearchBar.vue'
 import Chip from './Chip.vue'
 import ResultRow from './ResultRow.vue'
-import { CLARIFY, COPY, RESULTS_FULL, RESULTS_NARROWED } from '../data.js'
+import { COPY, RESULTS_FULL, RESULTS_NARROWED } from '../data.js'
 
 const props = defineProps({ flow: Object })
 defineEmits(['toast'])
@@ -11,25 +11,29 @@ const { state } = props.flow
 
 const rows = computed(() => (props.flow.isNarrowed.value ? RESULTS_NARROWED : RESULTS_FULL))
 const total = computed(() => (props.flow.isNarrowed.value ? RESULTS_NARROWED.length : 12))
-// Set when a previously picked chip returned nothing and we ask again.
-const lastTriedLabel = computed(() => {
-  const id = state.triedChips[state.triedChips.length - 1]
-  return id ? CLARIFY.chips.find((c) => c.id === id).label : null
-})
-const showTag = computed(() => state.selectedChip && ['loading', 'results'].includes(state.phase))
+const showTags = computed(() => state.chips.length > 0 && state.phase !== 'idle')
+// First loading state is the focused one in Figma: Superhuman shows × there.
+const closable = computed(() => state.phase === 'loading' && state.chips.length === 0)
 </script>
 
 <template>
   <div class="panel" :class="`panel--${state.phase}`">
     <SearchBar
       v-model="state.query"
+      :closable="closable"
       @submit="flow.run()"
       @clear="flow.clearQuery()"
       @dismiss="flow.reset()"
     />
 
-    <div v-if="showTag" class="tag-row">
-      <Chip :label="flow.selectedChipLabel.value" removable @remove="flow.removeChip()" />
+    <div v-if="showTags" class="tag-row">
+      <Chip
+        v-for="(chip, i) in flow.appliedChips.value"
+        :key="chip.id"
+        :label="chip.label"
+        removable
+        @remove="flow.removeChip(i)"
+      />
     </div>
 
     <!-- Loading -->
@@ -45,16 +49,14 @@ const showTag = computed(() => state.selectedChip && ['loading', 'results'].incl
 
     <!-- Clarifying question (neutral path) -->
     <div v-else-if="state.phase === 'clarify'" class="body body--pad">
-      <p v-if="lastTriedLabel" class="notice">{{ COPY.noChipResults(lastTriedLabel) }}</p>
       <div class="clarify">
         <img class="clarify__bloom" src="/assets/icons/superhuman-sm.svg" alt="" />
-        <p class="clarify__question">{{ CLARIFY.question }}</p>
+        <p class="clarify__question">{{ flow.clarify.value.question(state.query) }}</p>
         <div class="clarify__chips">
           <Chip
-            v-for="chip in flow.chips"
+            v-for="chip in flow.clarify.value.chips"
             :key="chip.id"
             :label="chip.label"
-            :disabled="state.triedChips.includes(chip.id)"
             @click="flow.pickChip(chip.id)"
           />
         </div>
@@ -68,17 +70,18 @@ const showTag = computed(() => state.selectedChip && ['loading', 'results'].incl
         <ResultRow v-for="r in rows" :key="r.title" v-bind="r" />
       </div>
       <div class="footer-rows">
-        <button class="footer-row" type="button" @click="$emit('toast', 'Would open the full results view')">
+        <button class="footer-row" type="button" @click="$emit('toast', 'Opens a dedicated page with all results in a table')">
           <img src="/assets/icons/search-row.svg" alt="" />
-          <span>{{ COPY.showAll }}</span>
+          <span>{{ COPY.showAll(state.query) }}</span>
           <img src="/assets/icons/arrow-right.svg" alt="" />
         </button>
       </div>
     </div>
 
-    <!-- Empty / dead end -->
+    <!-- Empty -->
     <div v-else-if="state.phase === 'empty'" class="body body--empty">
       <h2 class="empty__title">{{ COPY.noneTitle }}</h2>
-      <p v-for="line in state.emptyLines" :key="line" class="empty__line">{{ line }}</p>    </div>
+      <p v-for="line in COPY.noneLines" :key="line" class="empty__line">{{ line }}</p>
+    </div>
   </div>
 </template>

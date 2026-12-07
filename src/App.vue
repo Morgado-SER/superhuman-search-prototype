@@ -1,7 +1,5 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from 'vue'
-import AppHeader from './components/AppHeader.vue'
-import Dashboard from './components/Dashboard.vue'
 import SearchPanel from './components/SearchPanel.vue'
 import ProtoControls from './components/ProtoControls.vue'
 import { useSearchFlow } from './composables/useSearchFlow.js'
@@ -27,12 +25,9 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 </script>
 
 <template>
-  <div class="app">
-    <AppHeader />
-    <Dashboard />
-    <div class="scrim"></div>
+  <main class="app">
     <SearchPanel :flow="flow" @toast="showToast" />
-  </div>
+  </main>
   <ProtoControls :flow="flow" />
   <div class="toast" :class="{ 'is-on': toast }" role="status" aria-live="polite">{{ toast }}</div>
 </template>

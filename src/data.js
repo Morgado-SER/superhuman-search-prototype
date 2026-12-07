@@ -1,17 +1,33 @@
-// Mock content for the Superhuman search journey (Figma: "New superhuman search results approach").
+// Mock content for the Superhuman search journey, version 2
+// (Figma: "Neutral path V.02", WebCube Mockups 14.5).
 
-export const QUERY = 'all invoices for Nextverse from last year'
+export const QUERY = '2023/193'
 
 // Delay (ms) before the mocked search "returns".
 export const LOADING_MS = 1600
 
-export const CLARIFY = {
-  question: 'Which invoice type are you looking for?',
-  chips: [
-    { id: 'customer', label: 'Customer invoices' },
-    { id: 'supplier', label: 'Supplier invoices' },
-  ],
-}
+// Two levels of clarification (neutral path).
+export const CLARIFY = [
+  {
+    // Level 1: what kind of record is "2023/193"?
+    question: (query) => `Could you specify what type of record or document you mean by “${query}”?`,
+    chips: [
+      { id: 'contracts', label: 'Contracts' },
+      { id: 'purchase-orders', label: 'Purchase Orders' },
+      { id: 'insurance-claims', label: 'Insurance Claims' },
+      { id: 'invoices', label: 'Invoices' },
+    ],
+  },
+  {
+    // Level 2: shown when level 1 returned nothing. Copy is still a placeholder in Figma.
+    question: () => '[This is a placeholder question]',
+    chips: [
+      { id: 'creation-date', label: 'Creation date' },
+      { id: 'last-modified', label: 'Last modified' },
+      { id: 'last-updated', label: 'Last updated' },
+    ],
+  },
+]
 
 // ** marks bold (matched terms)
 export const RESULTS_FULL = [
@@ -28,28 +44,25 @@ export const RESULTS_FULL = [
 // Narrowed (chip) results show the first 3 rows.
 export const RESULTS_NARROWED = RESULTS_FULL.slice(0, 3)
 
-// Copy kept verbatim from the Figma frames.
+// Copy taken from the Figma frames.
 export const COPY = {
   looking: 'Looking at the documents',
-  lookingAt: (label) => `Looking at “${label.toLowerCase()}”`,
+  refining: 'Refining your search',
   noneTitle: 'No results found',
-  noneGeneric: ['We couldn’t find any results that matched.', 'Try refining your search.'],
-  noneForChip: (label) => [`No results for “${label.toLowerCase()}”.`, 'Please select try again.'],
-  noChipResults: (label) => `No ${label.toLowerCase()} found for Nextverse from last year.`,
-  showAll: `Show all results for “${QUERY}” in full view`,
+  noneLines: ['Please try again. If possible try to give more context', 'to get better results.'],
+  showAll: (query) => `Show all results for “${query}” in full view`,
 }
 
-// The three journeys from Figma.
+// The three journeys.
 export const PATHS = {
   happy: { label: 'Happy', hint: 'Direct hit: loading → 12 results' },
-  neutral: { label: 'Neutral', hint: 'Needs clarification: pick a chip to narrow down' },
+  neutral: { label: 'Neutral', hint: 'Needs clarification: pick chips to narrow down' },
   bad: { label: 'Bad', hint: 'Loading → no results' },
 }
 
-// Neutral path: which clarifying chips actually return results.
-export const NEUTRAL_OUTCOMES = {
-  supplier: { label: 'Only Supplier works', chips: ['supplier'] },
-  customer: { label: 'Only Customer works', chips: ['customer'] },
-  both: { label: 'Both work', chips: ['customer', 'supplier'] },
-  none: { label: 'Neither works', chips: [] },
+// Neutral path: which Figma branch to play. The user still picks the chips freely.
+export const NEUTRAL_SCENARIOS = {
+  narrow: { label: 'First chip finds results' },
+  refine: { label: 'Second chip finds results' },
+  deadEnd: { label: 'Nothing found (dead end)' },
 }

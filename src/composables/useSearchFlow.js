@@ -1,26 +1,27 @@
 import { reactive, computed } from 'vue'
-import { QUERY, LOADING_MS, CLARIFY, COPY, NEUTRAL_OUTCOMES } from '../data.js'
+import { QUERY, LOADING_MS, CLARIFY, COPY } from '../data.js'
 
 /**
- * Search journey state machine (Figma: "New superhuman search results approach").
+ * Search journey state machine (Figma: "Neutral path V.02").
  *
  * phase:
  *   idle     query typed, nothing running yet
- *   loading  "Looking at …" with Cancel
- *   clarify  Superhuman asks which type; chips are the options
- *   results  result list (full = happy path, narrowed = a chip was picked)
- *   empty    "No results found" (bad path, or neutral dead end)
+ *   loading  "Looking at the documents" / "Refining your search" with Cancel
+ *   clarify  Superhuman asks a question; chips are the options (level 1, then level 2)
+ *   results  result list (full = happy path, narrowed = chips applied)
+ *   empty    "No results found"
+ *
+ * Applied chips live in `state.chips` (max 2, one per clarification level).
  */
 export function useSearchFlow() {
   const state = reactive({
     path: 'happy', // happy | neutral | bad
-    neutralOutcome: 'supplier', // key of NEUTRAL_OUTCOMES
+    scenario: 'refine', // neutral branch: narrow | refine | deadEnd
     phase: 'idle',
     query: QUERY,
-    selectedChip: null, // chip id currently applied as a tag
-    triedChips: [], // chip ids that returned nothing
+    chips: [], // applied chip ids, index = clarification level - 1
+    level: 1, // clarification level currently being asked
     loadingLabel: COPY.looking,
-    emptyLines: [],
   })
 
   let timer = null
@@ -29,11 +30,10 @@ export function useSearchFlow() {
     timer = null
   }
 
-  const chips = CLARIFY.chips
-  const chipById = (id) => chips.find((c) => c.id === id)
-
-  const selectedChipLabel = computed(() => (state.selectedChip ? chipById(state.selectedChip).label : null))
-  const isNarrowed = computed(() => state.selectedChip !== null)
+  const chipLabel = (level, id) => CLARIFY[level - 1].chips.find((c) => c.id === id).label
+  const appliedChips = computed(() => state.chips.map((id, i) => ({ id, label: chipLabel(i + 1, id) })))
+  const isNarrowed = computed(() => state.chips.length > 0)
+  const clarify = computed(() => CLARIFY[state.level - 1])
 
   function loadThen(label, next) {
     clearTimer()
@@ -45,13 +45,11 @@ export function useSearchFlow() {
     }, LOADING_MS)
   }
 
-  /** Reset everything back to the typed-query state. */
   function reset() {
     clearTimer()
     state.phase = 'idle'
-    state.selectedChip = null
-    state.triedChips = []
-    state.emptyLines = []
+    state.chips = []
+    state.level = 1
     state.loadingLabel = COPY.looking
   }
 
@@ -60,46 +58,49 @@ export function useSearchFlow() {
     if (!state.query.trim()) return
     reset()
     loadThen(COPY.looking, () => {
-      if (state.path === 'happy') {
-        state.phase = 'results'
-      } else if (state.path === 'bad') {
-        state.emptyLines = COPY.noneGeneric
-        state.phase = 'empty'
-      } else {
+      if (state.path === 'happy') state.phase = 'results'
+      else if (state.path === 'bad') state.phase = 'empty'
+      else {
+        state.level = 1
         state.phase = 'clarify'
       }
     })
   }
 
+  /** The user picked a chip for the question currently shown. */
   function pickChip(id) {
-    if (state.triedChips.includes(id)) return
-    const chip = chipById(id)
-    state.selectedChip = id
-    loadThen(COPY.lookingAt(chip.label), () => {
-      const hits = NEUTRAL_OUTCOMES[state.neutralOutcome].chips.includes(id)
-      if (hits) {
-        state.phase = 'results'
-        return
-      }
-      state.triedChips = [...state.triedChips, id]
-      const remaining = chips.filter((c) => !state.triedChips.includes(c.id))
-      if (remaining.length) {
-        // Not a dead end yet: ask again, previous option greyed out.
-        state.selectedChip = null
-        state.phase = 'clarify'
+    const level = state.level
+    state.chips = [...state.chips.slice(0, level - 1), id]
+    loadThen(COPY.refining, () => {
+      if (level === 1) {
+        if (state.scenario === 'narrow') {
+          state.phase = 'results'
+        } else {
+          // Level 1 returned nothing: ask the second question, first chip stays.
+          state.level = 2
+          state.phase = 'clarify'
+        }
       } else {
-        // Last option also failed: dead end.
-        state.emptyLines = COPY.noneForChip(chip.label)
-        state.phase = 'empty'
+        state.phase = state.scenario === 'refine' ? 'results' : 'empty'
       }
     })
   }
 
-  /** × on the applied chip tag: drop the filter and ask again. */
-  function removeChip() {
+  /**
+   * × on an applied chip (dev notes in Figma):
+   * - removing the last chip returns to the clarification question it answered
+   * - removing the first chip returns to the main question (level 1)
+   *   (what happens to a remaining second chip is marked "needs definition", so it is dropped)
+   */
+  function removeChip(index) {
     clearTimer()
-    state.selectedChip = null
-    state.triedChips = []
+    if (index === 0) {
+      state.chips = []
+      state.level = 1
+    } else {
+      state.chips = state.chips.slice(0, index)
+      state.level = index + 1
+    }
     state.phase = 'clarify'
   }
 
@@ -112,8 +113,8 @@ export function useSearchFlow() {
     run()
   }
 
-  function setNeutralOutcome(key) {
-    state.neutralOutcome = key
+  function setScenario(key) {
+    state.scenario = key
     if (state.path === 'neutral') run()
   }
 
@@ -124,16 +125,16 @@ export function useSearchFlow() {
 
   return {
     state,
-    chips,
-    selectedChipLabel,
+    appliedChips,
     isNarrowed,
+    clarify,
     run,
     reset,
     cancel,
     pickChip,
     removeChip,
     setPath,
-    setNeutralOutcome,
+    setScenario,
     clearQuery,
   }
 }

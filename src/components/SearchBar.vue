@@ -1,5 +1,5 @@
 <script setup>
-defineProps({ modelValue: String })
+defineProps({ modelValue: String, closable: Boolean })
 const emit = defineEmits(['update:modelValue', 'submit', 'clear', 'dismiss'])
 </script>
 
@@ -22,9 +22,17 @@ const emit = defineEmits(['update:modelValue', 'submit', 'clear', 'dismiss'])
       <span class="superhuman-btn">
         <img class="superhuman-btn__bloom" src="/assets/icons/superhuman.svg" alt="" />
         <span class="superhuman-btn__label">Superhuman</span>
-        <button class="superhuman-btn__x" type="button" aria-label="Turn off Superhuman search" @click.prevent="emit('dismiss')">
+        <button
+          v-if="closable"
+          class="superhuman-btn__x"
+          type="button"
+          aria-label="Turn off Superhuman search"
+          @click.prevent="emit('dismiss')"
+        >
           <img src="/assets/icons/chip-close.svg" alt="" />
         </button>
+        <!-- Dropdown: contents are not defined in Figma yet -->
+        <span v-else class="superhuman-btn__x" aria-hidden="true"><img src="/assets/icons/chevron-down.svg" alt="" /></span>
       </span>
     </label>
   </div>
