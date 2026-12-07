@@ -23,9 +23,11 @@ Use the **Path** picker at the bottom of the page. Switching path restarts the s
 
 | Path | What happens |
 | --- | --- |
-| Happy | Loading → "Search results (12)" |
+| Happy | Loading → "Search results (12)". Variant **Highlighted terms**: query "all invoices for Nextverse from last year" with *invoices*, *Nextverse* and *last year* shown as badges in the input (Figma frame "80"); hover a badge to see its tooltip |
 | Neutral | Loading → "Could you specify what type of record or document you mean by “2023/193”?" → pick a chip → *Refining your search* → results, or a second question (Creation date / Last modified / Last updated) → results or "No results found" |
 | Bad | Loading → "No results found" |
+
+On the Happy path, the **Variant** dropdown switches between *Standard* and *Highlighted terms*. The badges use the same colors as the chips; the tooltip texts are placeholder text for now (`HIGHLIGHT_TERMS` in `src/data.js`). Click the query to edit it as plain text.
 
 On the Neutral path, the **Outcome** dropdown picks the Figma branch to play: first chip finds results, second chip finds results, or nothing found (dead end). The chips themselves are free to pick.
 

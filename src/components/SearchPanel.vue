@@ -21,6 +21,7 @@ const closable = computed(() => state.phase === 'loading' && state.chips.length 
     <SearchBar
       v-model="state.query"
       :closable="closable"
+      :highlight="flow.highlight.value"
       @submit="flow.run()"
       @clear="flow.clearQuery()"
       @dismiss="flow.reset()"

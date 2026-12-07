@@ -1,5 +1,5 @@
 import { reactive, computed } from 'vue'
-import { QUERY, LOADING_MS, CLARIFY, COPY } from '../data.js'
+import { QUERY, BADGE_QUERY, LOADING_MS, CLARIFY, COPY } from '../data.js'
 
 /**
  * Search journey state machine (Figma: "Neutral path V.02").
@@ -17,6 +17,7 @@ export function useSearchFlow() {
   const state = reactive({
     path: 'happy', // happy | neutral | bad
     scenario: 'refine', // neutral branch: narrow | refine | deadEnd
+    happyVariant: 'standard', // happy path: standard | badges ("Highlighted terms")
     phase: 'idle',
     query: QUERY,
     chips: [], // applied chip ids, index = clarification level - 1
@@ -108,8 +109,20 @@ export function useSearchFlow() {
     reset()
   }
 
+  const highlight = computed(() => state.path === 'happy' && state.happyVariant === 'badges')
+  const applyQuery = () => {
+    state.query = highlight.value ? BADGE_QUERY : QUERY
+  }
+
   function setPath(path) {
     state.path = path
+    applyQuery()
+    run()
+  }
+
+  function setHappyVariant(key) {
+    state.happyVariant = key
+    applyQuery()
     run()
   }
 
@@ -126,6 +139,7 @@ export function useSearchFlow() {
   return {
     state,
     appliedChips,
+    highlight,
     isNarrowed,
     clarify,
     run,
@@ -135,6 +149,7 @@ export function useSearchFlow() {
     removeChip,
     setPath,
     setScenario,
+    setHappyVariant,
     clearQuery,
   }
 }

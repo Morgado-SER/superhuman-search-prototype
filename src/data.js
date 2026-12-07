@@ -2,6 +2,15 @@
 // (Figma: "Neutral path V.02", WebCube Mockups 14.5).
 
 export const QUERY = '2023/193'
+// Query used by the Happy path variant "Highlighted terms" (Figma frame "80").
+export const BADGE_QUERY = 'all invoices for Nextverse from last year'
+
+// Words recognised in the query and shown as badges. Tooltip texts are placeholders for now.
+export const HIGHLIGHT_TERMS = [
+  { text: 'invoices', tip: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
+  { text: 'Nextverse', tip: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' },
+  { text: 'last year', tip: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco.' },
+]
 
 // Delay (ms) before the mocked search "returns".
 export const LOADING_MS = 1600
@@ -65,4 +74,10 @@ export const NEUTRAL_SCENARIOS = {
   narrow: { label: 'First chip finds results' },
   refine: { label: 'Second chip finds results' },
   deadEnd: { label: 'Nothing found (dead end)' },
+}
+
+// Happy path variants.
+export const HAPPY_VARIANTS = {
+  standard: { label: 'Standard' },
+  badges: { label: 'Highlighted terms' },
 }
