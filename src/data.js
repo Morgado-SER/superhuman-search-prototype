@@ -15,28 +15,60 @@ export const HIGHLIGHT_TERMS = [
 // Delay (ms) before the mocked search "returns".
 export const LOADING_MS = 1600
 
-// Two levels of clarification (neutral path).
-export const CLARIFY = [
-  {
-    // Level 1: what kind of record is "2023/193"?
-    question: (query) => `Could you specify what type of record or document you mean by “${query}”?`,
-    chips: [
-      { id: 'contracts', label: 'Contracts' },
-      { id: 'purchase-orders', label: 'Purchase Orders' },
-      { id: 'insurance-claims', label: 'Insurance Claims' },
-      { id: 'invoices', label: 'Invoices' },
+// Neutral path: two moments, each a short scripted journey.
+// Every chip says where it leads: 'next' (second question), 'results' or 'empty'.
+// `guide: true` marks the chip the presenter must click to reach the results
+// (it gets a short attention animation).
+export const NEUTRAL_MOMENTS = {
+  one: {
+    label: '1 clarifying question = results',
+    query: '2023/193',
+    levels: [
+      {
+        question: (query) => `Could you specify what type of record or document you mean by “${query}”?`,
+        chips: [
+          { id: 'contracts', label: 'Contracts', leads: 'results', guide: true },
+          { id: 'purchase-orders', label: 'Purchase Orders', leads: 'empty' },
+          { id: 'insurance-claims', label: 'Insurance Claims', leads: 'empty' },
+          { id: 'invoices', label: 'Invoices', leads: 'empty' },
+        ],
+      },
+    ],
+    // One PDF with the same name as the query.
+    results: [
+      { title: '2023/193', date: 'Mar 14, 2023', snippet: '...master services **contract** reference **2023/193**, valid for the 2023 term...' },
     ],
   },
-  {
-    // Level 2: shown when level 1 returned nothing. Copy is still a placeholder in Figma.
-    question: () => '[This is a placeholder question]',
-    chips: [
-      { id: 'creation-date', label: 'Creation date' },
-      { id: 'last-modified', label: 'Last modified' },
-      { id: 'last-updated', label: 'Last updated' },
+  two: {
+    label: '2 clarifying question = results',
+    query: 'Show me all contracts from last year',
+    levels: [
+      {
+        question: () => 'Which type of contracts do you want to see?',
+        chips: [
+          { id: 'customer', label: 'Customer', leads: 'next', guide: true },
+          { id: 'supplier', label: 'Supplier', leads: 'empty' },
+          { id: 'legal', label: 'Legal Contracts', leads: 'empty' },
+        ],
+      },
+      {
+        question: () => 'Which date should I use for “last year”?',
+        chips: [
+          { id: 'signature-date', label: 'Signature date', leads: 'results', guide: true },
+          { id: 'start-date', label: 'Start date', leads: 'empty' },
+          { id: 'last-updated', label: 'Last updated', leads: 'empty' },
+        ],
+      },
+    ],
+    results: [
+      { title: 'Customer Contract CN-2026-0412', date: 'Nov 18, 2026', snippet: '...**customer** **contract** signed on **Nov 18, 2026** for Nextverse managed services...' },
+      { title: 'Customer Contract CN-2026-0377', date: 'Oct 2, 2026', snippet: '...**customer** **contract** for software licensing, **signed** by both parties on **Oct 2, 2026**...' },
+      { title: 'Customer Contract CN-2026-0291', date: 'Aug 21, 2026', snippet: '...**customer** **contract** covering support and maintenance, **signature date** **Aug 21, 2026**...' },
+      { title: 'Customer Contract CN-2026-0148', date: 'Jun 9, 2026', snippet: '...annual **customer** **contract** renewal executed on **Jun 9, 2026**...' },
+      { title: 'Customer Contract CN-2026-0033', date: 'Mar 3, 2026', snippet: '...framework **customer** **contract** with onboarding services, **signed** **Mar 3, 2026**...' },
     ],
   },
-]
+}
 
 // ** marks bold (matched terms)
 export const RESULTS_FULL = [
@@ -49,9 +81,6 @@ export const RESULTS_FULL = [
   { title: 'Invoice INV-2025-0533', date: 'Jun 30, 2025', snippet: '...lease-related **invoice** for office space in Berlin...' },
   { title: 'Invoice INV-2025-0402', date: 'May 5, 2025', snippet: '...temporary staffing **invoice** covering December resources...' },
 ]
-
-// Narrowed (chip) results show the first 3 rows.
-export const RESULTS_NARROWED = RESULTS_FULL.slice(0, 3)
 
 // Copy taken from the Figma frames.
 export const COPY = {
@@ -67,13 +96,6 @@ export const PATHS = {
   happy: { label: 'Happy', hint: 'Direct hit: loading → 12 results' },
   neutral: { label: 'Neutral', hint: 'Needs clarification: pick chips to narrow down' },
   bad: { label: 'Bad', hint: 'Loading → no results' },
-}
-
-// Neutral path: which Figma branch to play. The user still picks the chips freely.
-export const NEUTRAL_SCENARIOS = {
-  narrow: { label: 'First chip finds results' },
-  refine: { label: 'Second chip finds results' },
-  deadEnd: { label: 'Nothing found (dead end)' },
 }
 
 // Happy path variants.

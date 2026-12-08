@@ -3,6 +3,7 @@ defineProps({
   label: String,
   removable: Boolean,
   disabled: Boolean,
+  guide: Boolean, // short attention animation: "click here" for the presenter
 })
 defineEmits(['click', 'remove'])
 </script>
@@ -11,7 +12,7 @@ defineEmits(['click', 'remove'])
   <component
     :is="removable ? 'span' : 'button'"
     class="chip"
-    :class="{ 'chip--disabled': disabled }"
+    :class="{ 'chip--disabled': disabled, 'chip--guide': guide }"
     :type="removable ? undefined : 'button'"
     :disabled="removable ? undefined : disabled"
     @click="!removable && $emit('click')"

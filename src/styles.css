@@ -107,6 +107,30 @@ img { display: block; }
 button.chip:hover:not(:disabled) { background: #dbe0ec; }
 .chip__label { padding: 0 2px; white-space: nowrap; }
 .chip--disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Presenter guide: a short pulse on the chip to click next (2 pulses, then it stops). */
+.chip--guide { position: relative; animation: guide-nudge 0.9s ease-in-out 0.6s 2; }
+.chip--guide::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: 6px;
+  box-shadow: 0 0 0 0 rgba(5, 36, 116, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  animation: guide-ring 0.9s ease-out 0.6s 2;
+}
+@keyframes guide-ring {
+  0% { opacity: 1; box-shadow: 0 0 0 0 rgba(5, 36, 116, 0.45); }
+  100% { opacity: 0; box-shadow: 0 0 0 8px rgba(5, 36, 116, 0); }
+}
+@keyframes guide-nudge {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip--guide, .chip--guide::after { animation: none; }
+}
 .chip__remove { display: grid; padding: 0; border: 0; background: transparent; }
 .chip__remove img { width: 16px; height: 16px; }
 

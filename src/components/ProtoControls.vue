@@ -1,5 +1,5 @@
 <script setup>
-import { PATHS, NEUTRAL_SCENARIOS, HAPPY_VARIANTS } from '../data.js'
+import { PATHS, NEUTRAL_MOMENTS, HAPPY_VARIANTS } from '../data.js'
 defineProps({ flow: Object })
 </script>
 
@@ -29,9 +29,9 @@ defineProps({ flow: Object })
     </template>
 
     <template v-if="flow.state.path === 'neutral'">
-      <span class="proto__label">Outcome</span>
-      <select class="proto__select" :value="flow.state.scenario" @change="flow.setScenario($event.target.value)">
-        <option v-for="(o, key) in NEUTRAL_SCENARIOS" :key="key" :value="key">{{ o.label }}</option>
+      <span class="proto__label">Moment</span>
+      <select class="proto__select" :value="flow.state.moment" @change="flow.setMoment($event.target.value)">
+        <option v-for="(m, key) in NEUTRAL_MOMENTS" :key="key" :value="key">{{ m.label }}</option>
       </select>
     </template>
 

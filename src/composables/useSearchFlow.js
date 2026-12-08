@@ -1,5 +1,5 @@
 import { reactive, computed } from 'vue'
-import { QUERY, BADGE_QUERY, LOADING_MS, CLARIFY, COPY } from '../data.js'
+import { QUERY, BADGE_QUERY, LOADING_MS, NEUTRAL_MOMENTS, RESULTS_FULL, COPY } from '../data.js'
 
 /**
  * Search journey state machine (Figma: "Neutral path V.02").
@@ -16,7 +16,7 @@ import { QUERY, BADGE_QUERY, LOADING_MS, CLARIFY, COPY } from '../data.js'
 export function useSearchFlow() {
   const state = reactive({
     path: 'happy', // happy | neutral | bad
-    scenario: 'refine', // neutral branch: narrow | refine | deadEnd
+    moment: 'one', // neutral path: one (1 clarifying question) | two (2 clarifying questions)
     happyVariant: 'standard', // happy path: standard | badges ("Highlighted terms")
     phase: 'idle',
     query: QUERY,
@@ -31,10 +31,17 @@ export function useSearchFlow() {
     timer = null
   }
 
-  const chipLabel = (level, id) => CLARIFY[level - 1].chips.find((c) => c.id === id).label
+  const moment = computed(() => NEUTRAL_MOMENTS[state.moment])
+  const chipLabel = (level, id) => moment.value.levels[level - 1].chips.find((c) => c.id === id).label
   const appliedChips = computed(() => state.chips.map((id, i) => ({ id, label: chipLabel(i + 1, id) })))
   const isNarrowed = computed(() => state.chips.length > 0)
-  const clarify = computed(() => CLARIFY[state.level - 1])
+  const clarify = computed(() => moment.value.levels[state.level - 1])
+
+  // Rows shown in the result list: the full happy-path list, or what the chips narrowed down to.
+  const results = computed(() => {
+    const rows = isNarrowed.value ? moment.value.results : RESULTS_FULL
+    return { rows, total: isNarrowed.value ? rows.length : 12 }
+  })
 
   function loadThen(label, next) {
     clearTimer()
@@ -71,18 +78,14 @@ export function useSearchFlow() {
   /** The user picked a chip for the question currently shown. */
   function pickChip(id) {
     const level = state.level
+    const chip = clarify.value.chips.find((c) => c.id === id)
     state.chips = [...state.chips.slice(0, level - 1), id]
     loadThen(COPY.refining, () => {
-      if (level === 1) {
-        if (state.scenario === 'narrow') {
-          state.phase = 'results'
-        } else {
-          // Level 1 returned nothing: ask the second question, first chip stays.
-          state.level = 2
-          state.phase = 'clarify'
-        }
+      if (chip.leads === 'next') {
+        state.level = level + 1
+        state.phase = 'clarify'
       } else {
-        state.phase = state.scenario === 'refine' ? 'results' : 'empty'
+        state.phase = chip.leads === 'results' ? 'results' : 'empty'
       }
     })
   }
@@ -111,7 +114,8 @@ export function useSearchFlow() {
 
   const highlight = computed(() => state.path === 'happy' && state.happyVariant === 'badges')
   const applyQuery = () => {
-    state.query = highlight.value ? BADGE_QUERY : QUERY
+    if (state.path === 'neutral') state.query = moment.value.query
+    else state.query = highlight.value ? BADGE_QUERY : QUERY
   }
 
   function setPath(path) {
@@ -126,9 +130,10 @@ export function useSearchFlow() {
     run()
   }
 
-  function setScenario(key) {
-    state.scenario = key
-    if (state.path === 'neutral') run()
+  function setMoment(key) {
+    state.moment = key
+    applyQuery()
+    run()
   }
 
   function clearQuery() {
@@ -142,13 +147,14 @@ export function useSearchFlow() {
     highlight,
     isNarrowed,
     clarify,
+    results,
     run,
     reset,
     cancel,
     pickChip,
     removeChip,
     setPath,
-    setScenario,
+    setMoment,
     setHappyVariant,
     clearQuery,
   }

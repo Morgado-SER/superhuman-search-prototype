@@ -3,14 +3,14 @@ import { computed } from 'vue'
 import SearchBar from './SearchBar.vue'
 import Chip from './Chip.vue'
 import ResultRow from './ResultRow.vue'
-import { COPY, RESULTS_FULL, RESULTS_NARROWED } from '../data.js'
+import { COPY } from '../data.js'
 
 const props = defineProps({ flow: Object })
 defineEmits(['toast'])
 const { state } = props.flow
 
-const rows = computed(() => (props.flow.isNarrowed.value ? RESULTS_NARROWED : RESULTS_FULL))
-const total = computed(() => (props.flow.isNarrowed.value ? RESULTS_NARROWED.length : 12))
+const rows = computed(() => props.flow.results.value.rows)
+const total = computed(() => props.flow.results.value.total)
 const showTags = computed(() => state.chips.length > 0 && state.phase !== 'idle')
 // First loading state is the focused one in Figma: Superhuman shows × there.
 const closable = computed(() => state.phase === 'loading' && state.chips.length === 0)
@@ -50,7 +50,7 @@ const closable = computed(() => state.phase === 'loading' && state.chips.length 
 
     <!-- Clarifying question (neutral path) -->
     <div v-else-if="state.phase === 'clarify'" class="body body--pad">
-      <div class="clarify">
+      <div class="clarify" :key="state.level">
         <img class="clarify__bloom" src="/assets/icons/superhuman-sm.svg" alt="" />
         <p class="clarify__question">{{ flow.clarify.value.question(state.query) }}</p>
         <div class="clarify__chips">
@@ -58,6 +58,7 @@ const closable = computed(() => state.phase === 'loading' && state.chips.length 
             v-for="chip in flow.clarify.value.chips"
             :key="chip.id"
             :label="chip.label"
+            :guide="chip.guide"
             @click="flow.pickChip(chip.id)"
           />
         </div>
