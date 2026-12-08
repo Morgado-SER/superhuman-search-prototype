@@ -27,7 +27,7 @@ Use the **Path** picker at the bottom of the page. Switching path restarts the s
 | Neutral | Loading → "Could you specify what type of record or document you mean by “2023/193”?" → pick a chip → *Refining your search* → results, or a second question (Creation date / Last modified / Last updated) → results or "No results found" |
 | Bad | Loading → "No results found" |
 
-On the Happy path, the **Variant** dropdown switches between *Standard* and *Highlighted terms*. The badges use the same colors as the chips; the tooltip texts are placeholder text for now (`HIGHLIGHT_TERMS` in `src/data.js`). Click the query to edit it as plain text.
+On the Happy path, the **Variant** dropdown switches between *Standard* and *Highlighted terms*. The badges use the same colors as the chips; the tooltips show the interpreted filter, e.g. "Document type = invoices" (`HIGHLIGHT_TERMS` in `src/data.js`). Click the query to edit it as plain text.
 
 On the Neutral path, the **Outcome** dropdown picks the Figma branch to play: first chip finds results, second chip finds results, or nothing found (dead end). The chips themselves are free to pick.
 

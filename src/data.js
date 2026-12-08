@@ -5,11 +5,11 @@ export const QUERY = '2023/193'
 // Query used by the Happy path variant "Highlighted terms" (Figma frame "80").
 export const BADGE_QUERY = 'all invoices for Nextverse from last year'
 
-// Words recognised in the query and shown as badges. Tooltip texts are placeholders for now.
+// Words recognised in the query and shown as badges, with the tooltip shown on hover.
 export const HIGHLIGHT_TERMS = [
-  { text: 'invoices', tip: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit.' },
-  { text: 'Nextverse', tip: 'Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.' },
-  { text: 'last year', tip: 'Ut enim ad minim veniam, quis nostrud exercitation ullamco.' },
+  { text: 'invoices', tip: 'Document type = invoices' },
+  { text: 'Nextverse', tip: 'Customer name = Nextverse' },
+  { text: 'last year', tip: 'Contract date = 01/01/2026 to 31/12/2026' },
 ]
 
 // Delay (ms) before the mocked search "returns".
